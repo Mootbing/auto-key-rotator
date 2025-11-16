@@ -133,3 +133,16 @@
 .animate-spin-slow {
   animation: spin-slow 20s linear infinite;
 }
+
+@keyframes rock {
+  0%, 100% {
+    transform: rotate(-25deg);
+  }
+  50% {
+    transform: rotate(25deg);
+  }
+}
+
+.animate-rock {
+  animation: rock 3s ease-in-out infinite;
+}

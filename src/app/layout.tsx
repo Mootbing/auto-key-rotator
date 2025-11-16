@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "shh - shh.secrets",
-  description: "Secure secret management and key rotation - shh.secrets",
+  title: "Shh!",
+  description: "Secure secret management and key rotation.",
 };
 
 export default function RootLayout({

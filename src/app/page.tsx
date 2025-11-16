@@ -1,16 +1,32 @@
-import { Button } from "@/components/ui/button";
 import { CyclingText } from "@/components/cycling-text";
-import { CounterBadge } from "@/components/counter-badge";
+import { CircularRotor } from "@/components/circular-rotor";
+import ColorBends from "@/components/ColorBends";
+import { GlassButton } from "@/components/glass-button";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white">
-      {/* Hero Section */}
-      <main className="pt-32 pb-16">
-        <div className="container mx-auto px-6">
-          {/* Hero */}
-          <div className="max-w-4xl mx-auto text-center mb-20">
-            <CounterBadge />
+    <div className="min-h-screen bg-black text-white relative">
+      {/* Hero Section with ColorBends Background */}
+      <div className="relative overflow-hidden">
+        <div className="absolute inset-0 opacity-60">
+          <ColorBends 
+            rotation={45}
+            speed={0.3}
+            colors={['#667eea', '#764ba2', '#f093fb', '#4facfe']}
+            transparent={true}
+            autoRotate={2}
+            scale={1.2}
+            frequency={1.5}
+            warpStrength={1.2}
+            mouseInfluence={1}
+            parallax={0.5}
+            noise={0.05}
+          />
+        </div>
+        <main className="pt-32 pb-16 relative z-10">
+          <div className="container mx-auto px-6">
+            {/* Hero */}
+            <div className="max-w-4xl mx-auto text-center mb-20">
             <h1 className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight mb-4 leading-[1.1]">
               Stop worrying about
               <span className="block mt-1 text-white min-h-[1.2em]">
@@ -29,12 +45,12 @@ export default function Home() {
               Never get caught lackin' on security again
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="rounded-full bg-white text-black hover:bg-zinc-200 h-12 px-8 text-base font-medium">
+              <GlassButton size="lg">
                 Get Started →
-              </Button>
-              <Button size="lg" variant="outline" className="border-white rounded-full text-white hover:bg-white/10 h-12 px-8 text-base">
+              </GlassButton>
+              <GlassButton size="lg" variant="outline">
                 View Demo
-              </Button>
+              </GlassButton>
             </div>
           </div>
 
@@ -57,8 +73,21 @@ export default function Home() {
               </div>
             </div>
           </div>
+        </div>
+      </main>
+      </div>
 
-          {/* Features Section */}
+      {/* Circular Text Rotor */}
+      <CircularRotor 
+        text="11000+ CLIENTS PROTECTED • 11000+ CLIENTS PROTECTED • "
+        radius={1000}
+        spinDuration={50}
+        className="my-16"
+      />
+
+      {/* Features Section */}
+      <section className="bg-black pb-16">
+        <div className="container mx-auto px-6">
           <div id="features" className="mb-32">
             <div className="text-center mb-16">
               <h2 className="text-4xl md:text-5xl font-bold mb-4">Built for modern teams</h2>
@@ -104,28 +133,27 @@ export default function Home() {
               </div>
             </div>
           </div>
-
         </div>
-      </main>
+      </section>
 
       {/* Text Wall Footer */}
       <footer className="border-t border-zinc-800/50 py-16 bg-black relative overflow-hidden">
         {/* Repeating .secrets text - bottom right */}
         <div className="absolute bottom-10 right-25 pointer-events-none select-none">
-          <div className="text-9xl font-bold italic text-white opacity-5 whitespace-nowrap">
+          <div className="text-9xl font-bold italic text-white opacity-10 whitespace-nowrap">
             .secrets
           </div>
         </div>
         
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex items-end justify-between">
-            {/* Left: Spinning emoji */}
-            <div className="text-[200px] animate-spin-slow leading-none">
+            {/* Left: Rocking emoji */}
+            <div className="text-[200px] animate-rock leading-none ml-[-50]">
               🤫
             </div>
 
             {/* Right: Social Media Icons */}
-            <div className="flex gap-4 mb-25">
+            <div className="flex gap-4 mb-20">
               <a 
                 href="https://twitter.com" 
                 target="_blank" 
@@ -174,6 +202,43 @@ export default function Home() {
           </div>
         </div>
       </footer>
+
+      {/* Links Section */}
+      {/* <section className="bg-black py-12">
+        <div className="container mx-auto px-6">
+          <div className="flex justify-between items-start">
+            <div className="flex-1 text-center">
+              <h3 className="text-white opacity-25 text-md font-medium mb-4">Company</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">About</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Careers</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Trust Center</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Become an Affiliate</a></li>
+              </ul>
+            </div>
+
+            <div className="flex-1 text-center">
+              <h3 className="text-white opacity-25 text-md font-medium mb-4">Product</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">What's New</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Use Cases</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Key Rotation</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Security</a></li>
+              </ul>
+            </div>
+
+            <div className="flex-1 text-center">
+              <h3 className="text-white opacity-25 text-md font-medium mb-4">Resources</h3>
+              <ul className="space-y-2">
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Documentation</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">API Reference</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Talk to Support</a></li>
+                <li><a href="#" className="text-sm text-white opacity-20 hover:text-zinc-400 transition-colors">Talk to Sales</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section> */}
 
     </div>
   );
