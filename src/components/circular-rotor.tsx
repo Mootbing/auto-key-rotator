@@ -28,7 +28,7 @@ export function CircularRotor({
           height: radius * 2,
           top: `-${radius * 0.7}px`,
         }}
-        animate={{ rotate: 360 }}
+        animate={{ rotate: -360 }}
         transition={{
           duration: spinDuration,
           ease: "linear",
@@ -44,11 +44,13 @@ export function CircularRotor({
           return (
             <span
               key={i}
-              className="absolute text-2xl font-bold text-white/40 tracking-wider"
+              className="absolute text-2xl font-bold tracking-wider backdrop-blur-sm bg-white/10 border border-white/20 px-3 py-1 rounded-lg shadow-lg"
               style={{
                 left: `calc(50% + ${x}px)`,
                 top: `calc(50% + ${y}px)`,
                 transform: `translate(-50%, -50%) rotate(${rotation}deg)`,
+                textShadow: '0 0 10px rgba(255, 255, 255, 0.3)',
+                color: 'rgba(255, 255, 255, 0.9)',
               }}
             >
               {letter}

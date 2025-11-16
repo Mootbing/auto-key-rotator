@@ -2,13 +2,16 @@ import { CyclingText } from "@/components/cycling-text";
 import { CircularRotor } from "@/components/circular-rotor";
 import ColorBends from "@/components/ColorBends";
 import { GlassButton } from "@/components/glass-button";
+import { EnvDemoCards } from "@/components/env-demo-cards";
+import CurvedLoop from "@/components/CurvedLoop";
+import { SecurityFallsSection } from "@/components/security-falls-section";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-black text-white relative">
+    <div className="min-h-screen bg-black text-white relative overflow-x-hidden">
       {/* Hero Section with ColorBends Background */}
-      <div className="relative">
-        <div className="absolute inset-0 opacity-60 pointer-events-none" style={{ minHeight: '100%' }}>
+      <div className="relative overflow-visible">
+        <div className="absolute inset-0 opacity-60 pointer-events-none overflow-visible" style={{ minHeight: '100%' }}>
           <ColorBends 
             rotation={45}
             speed={0.3}
@@ -33,108 +36,48 @@ export default function Home() {
                 <CyclingText 
                   phrases={[
                     "API key rotations",
-                    "sketchy trial engineers",
+                    "sketchy engineer trials",
                     "unethical contractors"
                   ]}
                   interval={3000}
                 />
               </span>
             </h1>
-            <p className="text-xl md:text-2xl opacity-15 text-white mb-6 max-w-3xl mx-auto leading-relaxed">
-              {/* Rotate keys instantly. Share secrets safely. Never leak credentials again. */}
-              Never get caught lackin' on security again
+            <p className="text-xl md:text-xl opacity-15 text-white mb-6 max-w-3xl mx-auto leading-relaxed">
+              Guard your .env files with confidence
             </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center">
               <GlassButton size="lg">
-                Get Started →
+                Get Started
               </GlassButton>
-              <GlassButton size="lg" variant="outline">
+              <button className="relative text-white font-medium px-8 h-12 text-base group" style={{ color: '#ffffff' }}>
                 View Demo
-              </GlassButton>
+                <span className="absolute bottom-3 left-8 right-8 h-[2px] bg-white scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+              </button>
             </div>
           </div>
 
-          {/* Visual Demo */}
+          {/* Visual Demo - Card Swap */}
           <div className="max-w-6xl mx-auto mb-32">
-            <div className="rounded-xl border border-zinc-800 bg-zinc-950/50 p-8 backdrop-blur-sm shadow-2xl">
-              <div className="bg-black rounded-lg border border-zinc-800 p-6">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="h-3 w-3 rounded-full bg-red-500"></div>
-                  <div className="h-3 w-3 rounded-full bg-yellow-500"></div>
-                  <div className="h-3 w-3 rounded-full bg-green-500"></div>
-                </div>
-                <div className="font-mono text-sm space-y-2">
-                  <div className="text-zinc-500"># Before: Insecure .env files</div>
-                  <div className="text-red-400">STRIPE_API_KEY=sk_live_abc123...</div>
-                  <div className="text-red-400">OPENAI_API_KEY=sk-proj-xyz789...</div>
-                  <div className="mt-4 text-zinc-500"># After: Secure shh.secrets link</div>
-                  <div className="text-green-400">SHH_LINK=https://shh.secrets/env/encrypted-abc123</div>
-                </div>
-              </div>
-            </div>
+            <EnvDemoCards />
+          </div>
+
+          {/* Curved Loop Text */}
+          <div className="w-full mb-16 mt-[-500px]">
+            <CurvedLoop 
+              marqueeText="SHH 🤫 SHHH 🙉 SHHHHH 🔐 SHH 🤫 SHHH 🙉 SHHHHH 🔐 "
+              speed={2}
+              curveAmount={300}
+              direction="right"
+              interactive={true}
+            />
           </div>
         </div>
       </main>
       </div>
 
-      {/* Circular Text Rotor */}
-      <CircularRotor 
-        text="11000+ CLIENTS PROTECTED • 11000+ CLIENTS PROTECTED • "
-        radius={1000}
-        spinDuration={50}
-        className="my-16"
-      />
-
-      {/* Features Section */}
-      <section className="bg-black pb-16">
-        <div className="container mx-auto px-6">
-          <div id="features" className="mb-32">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4">Built for modern teams</h2>
-              <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
-                Security shouldn't be painful. Protect your secrets without slowing down.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="group">
-                <div className="h-12 w-12 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mb-4 group-hover:bg-blue-500/20 transition-colors">
-                  <svg className="h-6 w-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Encrypted Links</h3>
-                <p className="text-zinc-400 leading-relaxed">
-                  Device-specific encryption with email hashing. Contractors never see raw secrets.
-                </p>
-              </div>
-
-              <div className="group">
-                <div className="h-12 w-12 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-4 group-hover:bg-purple-500/20 transition-colors">
-                  <svg className="h-6 w-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Auto Rotation</h3>
-                <p className="text-zinc-400 leading-relaxed">
-                  Automated key rotation via Browserbase. Works with Stripe, OpenAI, AWS, and more.
-                </p>
-              </div>
-
-              <div className="group">
-                <div className="h-12 w-12 rounded-lg bg-green-500/10 border border-green-500/20 flex items-center justify-center mb-4 group-hover:bg-green-500/20 transition-colors">
-                  <svg className="h-6 w-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                  </svg>
-                </div>
-                <h3 className="text-xl font-semibold mb-2">Breach Detection</h3>
-                <p className="text-zinc-400 leading-relaxed">
-                  Detect unauthorized access attempts. Get alerts when old keys are used.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Security Falls Section */}
+      <SecurityFallsSection />
 
       {/* Text Wall Footer */}
       <footer className="border-t border-zinc-800/50 py-16 bg-black relative overflow-hidden">

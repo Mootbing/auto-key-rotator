@@ -42,7 +42,7 @@ export function GlassButton({
       brightness: 10,
       opacity: 0.3,
       blur: 12,
-      backgroundOpacity: 0.1,
+      backgroundOpacity: 0,
       className: "text-white font-medium hover:brightness-125 transition-all border border-white/20",
     },
   };
