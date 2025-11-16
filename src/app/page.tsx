@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-black text-white relative">
       {/* Hero Section with ColorBends Background */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 opacity-60">
+      <div className="relative">
+        <div className="absolute inset-0 opacity-60 pointer-events-none" style={{ minHeight: '100%' }}>
           <ColorBends 
             rotation={45}
             speed={0.3}
