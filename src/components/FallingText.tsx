@@ -12,6 +12,7 @@ interface FallingTextProps {
   gravity?: number;
   mouseConstraintStiffness?: number;
   fontSize?: string;
+  fontWeight?: string;
 }
 
 const FallingText: React.FC<FallingTextProps> = ({
@@ -22,7 +23,8 @@ const FallingText: React.FC<FallingTextProps> = ({
   wireframes = false,
   gravity = 1,
   mouseConstraintStiffness = 0.2,
-  fontSize = '1rem'
+  fontSize = '1rem',
+  fontWeight = 'bold'
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const textRef = useRef<HTMLDivElement | null>(null);
@@ -71,15 +73,20 @@ const FallingText: React.FC<FallingTextProps> = ({
   useEffect(() => {
     if (!effectStarted) return;
 
-    const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } = Matter;
+    // Small delay to ensure container is properly laid out
+    const initTimer = setTimeout(() => {
+      const { Engine, Render, World, Bodies, Runner, Mouse, MouseConstraint } = Matter;
 
-    if (!containerRef.current || !canvasContainerRef.current) return;
+      if (!containerRef.current || !canvasContainerRef.current) return;
 
-    const containerRect = containerRef.current.getBoundingClientRect();
-    const width = containerRect.width;
-    const height = containerRect.height;
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const width = containerRect.width;
+      const height = containerRect.height;
 
-    if (width <= 0 || height <= 0) return;
+      if (width <= 0 || height <= 0) {
+        console.warn('FallingText: Container has invalid dimensions', { width, height });
+        return;
+      }
 
     const engine = Engine.create();
     engine.world.gravity.y = gravity;
@@ -135,8 +142,10 @@ const FallingText: React.FC<FallingTextProps> = ({
     });
 
     const mouse = Mouse.create(containerRef.current);
-    mouse.element.removeEventListener('wheel', mouse.mousewheel);
-    mouse.element.removeEventListener('DOMMouseScroll', mouse.mousewheel);
+    // Disable mousewheel scrolling on canvas - mousewheel property exists but not in types
+    const mouseAny = mouse as any;
+    mouse.element.removeEventListener('wheel', mouseAny.mousewheel);
+    mouse.element.removeEventListener('DOMMouseScroll', mouseAny.mousewheel);
     
     const mouseConstraint = MouseConstraint.create(engine, {
       mouse,
@@ -165,15 +174,18 @@ const FallingText: React.FC<FallingTextProps> = ({
     };
     updateLoop();
 
-    return () => {
-      Render.stop(render);
-      Runner.stop(runner);
-      if (render.canvas && canvasContainerRef.current) {
-        canvasContainerRef.current.removeChild(render.canvas);
-      }
-      World.clear(engine.world, false);
-      Engine.clear(engine);
-    };
+      return () => {
+        Render.stop(render);
+        Runner.stop(runner);
+        if (render.canvas && canvasContainerRef.current) {
+          canvasContainerRef.current.removeChild(render.canvas);
+        }
+        World.clear(engine.world, false);
+        Engine.clear(engine);
+      };
+    }, 50); // 50ms delay for layout
+
+    return () => clearTimeout(initTimer);
   }, [effectStarted, gravity, wireframes, backgroundColor, mouseConstraintStiffness]);
 
   const handleTrigger = () => {
@@ -192,11 +204,11 @@ const FallingText: React.FC<FallingTextProps> = ({
     >
       <div
         ref={textRef}
-        className="inline-block font-bold"
+        className="inline-block"
         style={{
           fontSize,
           lineHeight: 1.4,
-          fontWeight: 'bold'
+          fontWeight
         }}
       />
 

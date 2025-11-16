@@ -1,3 +1,5 @@
+"use client";
+
 import { CyclingText } from "@/components/cycling-text";
 import { CircularRotor } from "@/components/circular-rotor";
 import ColorBends from "@/components/ColorBends";
@@ -5,6 +7,7 @@ import { GlassButton } from "@/components/glass-button";
 import { EnvDemoCards } from "@/components/env-demo-cards";
 import CurvedLoop from "@/components/CurvedLoop";
 import { SecurityFallsSection } from "@/components/security-falls-section";
+import { FAQSection } from "@/components/faq-section";
 
 export default function Home() {
   return (
@@ -44,7 +47,7 @@ export default function Home() {
               </span>
             </h1>
             <p className="text-xl md:text-xl opacity-15 text-white mb-6 max-w-3xl mx-auto leading-relaxed">
-              Guard your .env files with confidence
+              Guarding .env files with confidence
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center">
               <GlassButton size="lg">
@@ -78,6 +81,9 @@ export default function Home() {
 
       {/* Security Falls Section */}
       <SecurityFallsSection />
+
+      {/* FAQ Section */}
+      <FAQSection />
 
       {/* Text Wall Footer */}
       <footer className="border-t border-zinc-800/50 py-16 bg-black relative overflow-hidden">

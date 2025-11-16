@@ -31,7 +31,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
   const [offset, setOffset] = useState(0);
   const uid = useId();
   const pathId = `curve-${uid}`;
-  const pathD = `M-100,40 Q500,${40 + curveAmount} 1540,40`;
+  const pathD = `M-500,40 Q720,${40 + curveAmount} 1940,40`;
 
   const dragRef = useRef(false);
   const lastXRef = useRef(0);
@@ -40,7 +40,7 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
 
   const textLength = spacing;
   const totalText = textLength
-    ? Array(Math.ceil(1800 / textLength) + 2)
+    ? Array(Math.ceil(2500 / textLength) + 4)
         .fill(text)
         .join('')
     : text;
@@ -120,7 +120,8 @@ const CurvedLoop: FC<CurvedLoopProps> = ({
     >
       <svg
         className="select-none w-full overflow-visible block aspect-[100/12] text-[8rem] sm:text-[7rem] md:text-[6rem] font-bold uppercase leading-none"
-        viewBox="0 0 1440 120"
+        viewBox="-200 0 1840 120"
+        preserveAspectRatio="xMidYMid slice"
       >
         <text ref={measureRef} xmlSpace="preserve" style={{ visibility: 'hidden', opacity: 0, pointerEvents: 'none' }}>
           {text}
