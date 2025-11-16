@@ -1,6 +1,6 @@
-# Auto Key Rotator
+# *shh* - shh.secrets
 
-A modern web application built with Next.js 15, TypeScript, Tailwind CSS, and shadcn/ui.
+A modern secret management and key rotation application built with Next.js 15, TypeScript, Tailwind CSS, and shadcn/ui.
 
 ## 🚀 Features
 
@@ -31,7 +31,7 @@ A modern web application built with Next.js 15, TypeScript, Tailwind CSS, and sh
 1. Clone the repository:
 ```bash
 git clone <your-repo-url>
-cd auto-key-rotator
+cd shh-secrets
 ```
 
 2. Install dependencies:
@@ -52,7 +52,7 @@ npm run dev
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new).
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/auto-key-rotator)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/yourusername/shh-secrets)
 
 1. Push your code to GitHub
 2. Go to [Vercel](https://vercel.com/new)
