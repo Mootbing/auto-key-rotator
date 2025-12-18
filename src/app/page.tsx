@@ -7,7 +7,7 @@ import { GlassButton } from "@/components/glass-button";
 import { EnvDemoCards } from "@/components/env-demo-cards";
 import CurvedLoop from "@/components/CurvedLoop";
 import { SecurityFallsSection } from "@/components/security-falls-section";
-import { FAQSection } from "@/components/faq-section";
+import { FlowingMenu } from "@appletosolutions/reactbits";
 
 export default function Home() {
   return (
@@ -82,8 +82,38 @@ export default function Home() {
       {/* Security Falls Section */}
       <SecurityFallsSection />
 
-      {/* FAQ Section */}
-      <FAQSection />
+      {/* FAQ Section with FlowingMenu */}
+      <section className="bg-black py-32">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl md:text-6xl font-bold mb-4">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-xl text-zinc-400 max-w-2xl mx-auto">
+              Everything you need to know about securing your secrets
+            </p>
+          </div>
+          
+          <div className="w-full mx-auto flex flex-col gap-16">
+            <FlowingMenu 
+              items={[
+                { link: "#", text: "How does automatic key rotation work?", image: "🔄" },
+                { link: "#", text: "What platforms do you support?", image: "🌐" },
+                { link: "#", text: "How do encrypted links protect my secrets?", image: "🔐" },
+                { link: "#", text: "How quickly can keys be rotated in an emergency?", image: "⚡" }
+              ]}
+            />
+            <FlowingMenu 
+              items={[
+                { link: "#", text: "What happens if a contractor tries to access an old key?", image: "🚫" },
+                { link: "#", text: "How are keys stored and encrypted?", image: "🔒" },
+                { link: "#", text: "Can I integrate this with my CI/CD pipeline?", image: "⚙️" },
+                { link: "#", text: "Is there a way to audit key access?", image: "📊" }
+              ]}
+            />
+          </div>
+        </div>
+      </section>
 
       {/* Text Wall Footer */}
       <footer className="border-t border-zinc-800/50 py-16 bg-black relative overflow-hidden">
